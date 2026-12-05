@@ -1,0 +1,311 @@
+/* Queen Nafalins, CV (A4)
+   Plain HTML + CSS, no JavaScript.
+   The page is laid out on the original PDF's coordinates and scales with its width:
+   all sizes are in cqw (1cqw = 1% of the page width). */
+
+@font-face { font-family: "Lexend"; font-weight: 200; font-display: swap; src: url("fonts/lexend-200.woff2") format("woff2"); }
+@font-face { font-family: "Lexend"; font-weight: 300; font-display: swap; src: url("fonts/lexend-300.woff2") format("woff2"); }
+@font-face { font-family: "Lexend"; font-weight: 600; font-display: swap; src: url("fonts/lexend-600.woff2") format("woff2"); }
+@font-face { font-family: "Lexend"; font-weight: 700; font-display: swap; src: url("fonts/lexend-700.woff2") format("woff2"); }
+
+:root {
+  --olive: #525845;
+  --ink: #000;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: #e8e8e4; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: "Lexend", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  color: var(--ink);
+}
+
+/* The A4 sheet */
+.page {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  width: min(100vw, 794px);          /* 794px = A4 width at 96dpi */
+  aspect-ratio: 595.276 / 841.89;
+  background: #fff;
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.12);
+}
+
+.page > *,
+.page .list > li { margin: 0; }
+
+.page > * { position: absolute; }
+
+h1, h2, p, ul { margin: 0; padding: 0; font-weight: inherit; }
+h1, h2, p, li { white-space: nowrap; }
+
+/* ---- Header ---- */
+.name { text-transform: uppercase; }
+.role { text-transform: uppercase; }
+.h-about, .h-interests, .h-description { text-transform: uppercase; }
+
+/* ---- Lines and ornaments ---- */
+.rule-1, .rule-2, .timeline { background: var(--olive); }
+.node-1, .node-2, .node-3 { background: var(--olive); border-radius: 50%; }
+.ring { border: solid var(--olive); border-radius: 50%; }
+.photo { border-radius: 50%; overflow: hidden; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- Bulleted lists ---- */
+.list { list-style: none; }
+.list li { position: relative; }
+.list li::before {
+  content: "";
+  position: absolute;
+  width: 0.34cqw;
+  height: 0.34cqw;
+  border-radius: 50%;
+  background: #000;
+}
+
+/* ---- Print: one A4 sheet ---- */
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: #fff; min-height: 0; display: block; }
+  .page { width: 210mm; box-shadow: none; }
+}
+.name {
+  left: 10.0000cqw;
+  top: 9.3650cqw;
+  font-size: 4.5357cqw;
+  line-height: 5.6696cqw;
+  font-weight: 300;
+  color: var(--olive);
+  letter-spacing: 0.4676cqw;
+}
+.role {
+  left: 10.0000cqw;
+  top: 15.2421cqw;
+  font-size: 2.3510cqw;
+  line-height: 2.9388cqw;
+  font-weight: 300;
+  letter-spacing: 0.6069cqw;
+}
+.h-about {
+  left: 11.1553cqw;
+  top: 23.6914cqw;
+  font-size: 2.0159cqw;
+  line-height: 2.5198cqw;
+  font-weight: 700;
+  color: var(--olive);
+  letter-spacing: 0.4295cqw;
+}
+.h-interests {
+  left: 9.7111cqw;
+  top: 44.4597cqw;
+  font-size: 2.0159cqw;
+  line-height: 2.5198cqw;
+  font-weight: 700;
+  color: var(--olive);
+  letter-spacing: 0.4477cqw;
+}
+.h-description {
+  left: 43.5022cqw;
+  top: 44.3338cqw;
+  font-size: 2.0159cqw;
+  line-height: 2.5198cqw;
+  font-weight: 700;
+  color: var(--olive);
+  letter-spacing: 0.3734cqw;
+}
+.about {
+  left: 10.1199cqw;
+  top: 27.9699cqw;
+  font-size: 1.7852cqw;
+  line-height: 2.1919cqw;
+  font-weight: 200;
+  letter-spacing: 0.0245cqw;
+}
+.h-hard {
+  left: 45.0315cqw;
+  top: 49.0408cqw;
+  font-size: 2.0159cqw;
+  line-height: 2.5198cqw;
+  font-weight: 600;
+  letter-spacing: -0.1431cqw;
+}
+.h-soft {
+  left: 45.0315cqw;
+  top: 68.7208cqw;
+  font-size: 2.0159cqw;
+  line-height: 2.5198cqw;
+  font-weight: 600;
+  letter-spacing: -0.1464cqw;
+}
+.h-ach {
+  left: 45.9443cqw;
+  top: 87.5141cqw;
+  font-size: 2.0159cqw;
+  line-height: 2.5198cqw;
+  font-weight: 600;
+  letter-spacing: -0.1291cqw;
+}
+.h-exp {
+  left: 45.9443cqw;
+  top: 104.4443cqw;
+  font-size: 2.0159cqw;
+  line-height: 2.5198cqw;
+  font-weight: 600;
+  letter-spacing: -0.1383cqw;
+}
+.h-hobbies {
+  left: 8.5059cqw;
+  top: 68.2241cqw;
+  font-size: 2.0159cqw;
+  line-height: 2.5198cqw;
+  font-weight: 600;
+  letter-spacing: -0.1460cqw;
+}
+.h-lang {
+  left: 7.2536cqw;
+  top: 88.3960cqw;
+  font-size: 2.0159cqw;
+  line-height: 2.5198cqw;
+  font-weight: 600;
+  letter-spacing: -0.0899cqw;
+}
+.list-interests {
+  left: 8.8290cqw;
+  top: 51.4156cqw;
+  font-size: 1.8823cqw;
+  line-height: 2.3099cqw;
+  font-weight: 300;
+  letter-spacing: 0.0155cqw;
+}
+.list-interests li::before {
+  left: -1.6643cqw;
+  top: 1.3414cqw;
+}
+.list-hobbies {
+  left: 9.0530cqw;
+  top: 72.9517cqw;
+  font-size: 2.0140cqw;
+  line-height: 2.4694cqw;
+  font-weight: 300;
+  letter-spacing: 0.0082cqw;
+}
+.list-hobbies li::before {
+  left: -1.7707cqw;
+  top: 1.4256cqw;
+}
+.list-languages {
+  left: 7.6009cqw;
+  top: 93.7528cqw;
+  font-size: 2.0140cqw;
+  line-height: 2.4694cqw;
+  font-weight: 300;
+  letter-spacing: 0.0084cqw;
+}
+.list-languages li::before {
+  left: -1.7716cqw;
+  top: 1.4467cqw;
+}
+.list-hard {
+  left: 46.9948cqw;
+  top: 52.9901cqw;
+  font-size: 2.0535cqw;
+  line-height: 2.5198cqw;
+  font-weight: 300;
+  letter-spacing: 0.0165cqw;
+}
+.list-hard li::before {
+  left: -1.7973cqw;
+  top: 1.4804cqw;
+}
+.list-soft {
+  left: 48.1521cqw;
+  top: 72.9517cqw;
+  font-size: 1.9968cqw;
+  line-height: 2.4526cqw;
+  font-weight: 300;
+  letter-spacing: 0.0132cqw;
+}
+.list-soft li::before {
+  left: -1.7535cqw;
+  top: 1.4256cqw;
+}
+.list-ach {
+  left: 46.9276cqw;
+  top: 91.7450cqw;
+  font-size: 2.0140cqw;
+  line-height: 2.4694cqw;
+  font-weight: 300;
+  letter-spacing: 0.0034cqw;
+}
+.list-ach li::before {
+  left: -1.7721cqw;
+  top: 1.4471cqw;
+}
+.list-exp {
+  left: 48.2486cqw;
+  top: 108.6111cqw;
+  font-size: 2.0535cqw;
+  line-height: 2.5198cqw;
+  font-weight: 300;
+  letter-spacing: 0.0167cqw;
+}
+.list-exp li::before {
+  left: -1.8080cqw;
+  top: 1.4807cqw;
+}
+.rule-1 {
+  left: 10.0626cqw;
+  top: 22.1956cqw;
+  width: 49.0025cqw;
+  height: 0.1260cqw;
+}
+.rule-2 {
+  left: 10.0626cqw;
+  top: 40.7080cqw;
+  width: 79.8789cqw;
+  height: 0.1260cqw;
+}
+.timeline {
+  left: 41.7663cqw;
+  top: 50.0272cqw;
+  width: 0.1260cqw;
+  height: 81.5924cqw;
+}
+.node-1 {
+  left: 41.4094cqw;
+  top: 49.7248cqw;
+  width: 0.8231cqw;
+  height: 0.8231cqw;
+}
+.node-2 {
+  left: 41.4094cqw;
+  top: 76.3679cqw;
+  width: 0.8231cqw;
+  height: 0.8231cqw;
+}
+.node-3 {
+  left: 41.4094cqw;
+  top: 107.1604cqw;
+  width: 0.8231cqw;
+  height: 0.8231cqw;
+}
+.ring {
+  left: 73.1845cqw;
+  top: -18.5208cqw;
+  width: 50.7832cqw;
+  height: 50.7832cqw;
+  border-width: 0.2520cqw;
+}
+.photo {
+  left: 63.5201cqw;
+  top: 8.9303cqw;
+  width: 29.0084cqw;
+  height: 29.0084cqw;
+}
